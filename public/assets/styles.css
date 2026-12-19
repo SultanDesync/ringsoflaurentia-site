@@ -280,12 +280,25 @@ button {
 }
 
 .hero-title {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   font-family: var(--font-display);
   font-size: clamp(2.5rem, 5.5vw, 4.25rem);
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.02em;
+}
+
+.hero-tagline {
+  margin: 10px 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 2.2vw, 1.55rem);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.hero-tagline span {
+  color: var(--cyan);
 }
 
 .hero-lead {
@@ -1056,6 +1069,50 @@ button {
   color: var(--text-muted);
 }
 
+.founders-block {
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+
+.founders-heading {
+  margin: 6px 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.founders-sub {
+  margin: 0;
+  max-width: 720px;
+  font-size: 0.98rem;
+  color: var(--text-muted);
+}
+
+.founders-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.founders-grid h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.founders-epigraph {
+  margin: 20px 0 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--cyan);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: #cad6e6;
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .pillars-grid,
@@ -1065,6 +1122,12 @@ button {
   }
 
   .origin-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .founders-grid {
     grid-template-columns: 1fr;
   }
 }

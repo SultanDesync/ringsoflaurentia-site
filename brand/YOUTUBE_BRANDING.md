@@ -39,21 +39,24 @@ Recommended display setting in YouTube Studio: **Entire video**.
 
 ---
 
-## 3. Channel Description (Copy-Paste Ready — 949 / 1,000 chars)
+## 3. Channel Description (Copy-Paste Ready — 960 / 1,000 chars)
 
 ```text
-Official channel for Rings of Laurentia (formerly Null Horizon) — a free, non-commercial hard-sci-fi 6DoF space combat & rotating mega-habitat sim built in Rust (f64) + Godot Forward+ by SultanDesync.
+Don't just fly to escape a failing world. Fly to defend a way of life.
 
-Drop from vacuum through a spinning atmospheric curtain into full-scale 1.00 g ring worlds — from the lived-in 10 km Laurentia-10 (cities, farms, maglev transit, ski hill, airfield, and under-hull foundries) to the experimental 1,000 km Laurentia Prime rotating at Mach 6.5.
+In a solar system where factions vie for the best pilots, Laurentia — a nation of rotating ring habitats — makes its pitch.
 
-• Dual flight model: true aerodynamics in-ring, unrestricted 6DoF Newtonian space flight outside
-• Built for 1:1 HOTAS/HOSAS setups and OpenXR VR
-• Free playable demo targeting January 2027
-• 100% free — no price tag, no paywalls, no commercial tiers
+Rings of Laurentia (formerly Null Horizon): free, non-commercial hard-sci-fi 6DoF space combat & ring habitat sim built in Rust (f64) + Godot Forward+ by SultanDesync.
+
+Drop through a spinning atmospheric curtain into 1.00 g ring worlds — the lived-in 10 km Laurentia-10 (cities, farms, maglev, ski hill, wildlife, airfield) and the 1,000 km Laurentia Prime rotating at Mach 6.5.
+
+• Dual flight model: true aero in-ring, decoupled 6DoF Newtonian flight outside
+• 1:1 HOTAS/HOSAS & OpenXR VR
+• Free demo targeting January 2027 — 100% free, no paywalls
 
 Website: https://ringsoflaurentia.com
 Discord: https://discord.gg/3yqf82rAvU
-Creator Hub & Mods: https://sultandesync.com
+Hub & Mods: https://sultandesync.com
 Builds (itch.io): https://sultandesync.itch.io/null-horizon
 Contact: contact@ringsoflaurentia.com
 ```
