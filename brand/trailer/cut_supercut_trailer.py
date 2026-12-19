@@ -2,13 +2,14 @@
 """
 Automated 4K60 cinematic supercut assembler for Rings of Laurentia.
 
-Combines HUD-less 4K60 world captures, center-cropped ultrawide hero combat/carrier
-captures, Laurentia Prime B-roll, the 7 rendered 4K PNG graphics in this directory,
-and a normalized 104.5s music bed (default: 01_main_theme.wav).
+Combines HUD-less 4K60 world captures, latest-build recaptures (Prime 3D volumetric
+clouds & air shield, new canoe paddle, latest Arrow curved HUD), center-cropped
+ultrawide hero combat/carrier captures, the 7 rendered 4K PNG graphics in this directory,
+and the uncut Cosmic Crusade.wav trailer score (98.5s).
 
 Usage:
     python cut_supercut_trailer.py
-    python cut_supercut_trailer.py --music "D:/path/to/google_flow_track.wav"
+    python cut_supercut_trailer.py --music "D:/path/to/another_track.wav"
     python cut_supercut_trailer.py --out "D:/Null_Horizon_Trailer/custom_cut.mp4"
 """
 
@@ -22,49 +23,49 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_MUSIC = Path(r"c:\Users\jorda\OneDrive\Documents\Projects\Null_Horizon\godot\assets\audio\music\01_main_theme.wav")
+DEFAULT_MUSIC = Path(r"D:\Null_Horizon_Trailer\Cosmic Crusade.wav")
 DEFAULT_OUT = Path(r"D:\Null_Horizon_Trailer\Rings_of_Laurentia_Official_Supercut_4K60.mp4")
 
 WIDTH = 3840
 HEIGHT = 2160
 FPS = 60
-TOTAL_DUR = 104.5
+TOTAL_DUR = 98.5
 
 # (id, source_path, in_sec, dur_sec, mode, fade_in, fade_out)
 # mode: "4k" (already 3840x2160@60), "uw" (3440x1440@60 center-cropped 16:9),
 #       "1080" (1920x1080@30 upscaled to 4k60), "slate" (static 4k PNG)
 SHOTS = [
     # Act I — Scale Hook (0:00.0 – 0:14.0)
-    ("01_orbital_reveal", r"D:\Null_Horizon_Trailer\01_orbital_ring_earth_reveal.mp4", 0.2, 7.5, "4k", 0.65, 0.0),
-    ("02_valley_river",   r"D:\Null_Horizon_Trailer\04_valley_river_traffic.mp4",      0.5, 6.5, "4k", 0.0,  0.0),
+    ("01_orbital_reveal", r"D:\Null_Horizon_Trailer\01_orbital_ring_earth_reveal.mp4", 0.0, 8.0, "4k", 0.65, 0.0),
+    ("02_valley_river",   r"D:\Null_Horizon_Trailer\04_valley_river_traffic.mp4",      0.5, 6.0, "4k", 0.0,  0.0),
 
-    # Act II — Living Habitat (0:14.0 – 0:34.5)
+    # Act II — Living Habitat (0:14.0 – 0:33.5)
     ("03_urban_skyline",  r"D:\Null_Horizon_Trailer\05_urban_skyline_windows.mp4",     0.4, 4.0, "4k", 0.0,  0.0),
-    ("04_maglev",         r"D:\Null_Horizon_Trailer\10_maglev_exterior.mp4",           0.8, 3.5, "4k", 0.0,  0.0),
+    ("04_maglev",         r"D:\Null_Horizon_Trailer\10_maglev_exterior.mp4",           0.8, 3.0, "4k", 0.0,  0.0),
     ("05_ski_tricks",     r"D:\Null_Horizon_Orbital_Games_2222\06_freestyle_ski_tricks.mp4", 0.8, 3.5, "4k", 0.0, 0.0),
     ("06_hockey",         r"D:\Null_Horizon_Orbital_Games_2222\08_patinoire_hockey_match.mp4", 2.0, 3.0, "4k", 0.0, 0.0),
-    ("07_canoe",          r"D:\Null_Horizon_Orbital_Games_2222\14b_coureur_des_bois_canoe.mp4", 0.5, 3.0, "4k", 0.0, 0.0),
-    ("08_airfield",       r"D:\Null_Horizon_Trailer\15_airfield_flightline_sweep.mp4", 0.8, 3.5, "4k", 0.0,  0.0),
+    ("07_canoe",          r"D:\Null_Horizon_Trailer\recapture_latest\L04c.mp4",        3.2, 3.0, "1080", 0.0, 0.0),
+    ("08_airfield",       r"D:\Null_Horizon_Trailer\15_airfield_flightline_sweep.mp4", 0.8, 3.0, "4k", 0.0,  0.0),
 
-    # Act III — Two Flight Models, One Barrier (0:34.5 – 0:50.0)
-    ("09_slate_barrier",  str(HERE / "03_card_barrier_slate.png"),                     0.0, 3.5, "slate", 0.0, 0.25),
-    ("10_cockpit_valley", r"D:\Null_Horizon_Trailer\18_arrow_cockpit_valley.mp4",      0.6, 5.5, "4k", 0.25, 0.0),
-    ("11_barrier_punch",  r"D:\Null_Horizon_Video\Game\arrow-combat-entry-clean-kill-aerodynamic-damage-retrun-to-vac-kill-death-2026-12-15 21-33-28.mkv", 62.0, 6.5, "uw", 0.0, 0.0),
+    # Act III — Two Flight Models, One Barrier (0:33.5 – 0:49.5) — hits Cosmic Crusade 34s pause -> 36.5s drop!
+    ("09_slate_barrier",  str(HERE / "03_card_barrier_slate.png"),                     0.0, 3.0, "slate", 0.0, 0.25),
+    ("10_cockpit_valley", r"D:\Null_Horizon_Trailer\recapture_latest\18_arrow_cockpit_valley.mp4", 0.5, 6.0, "4k", 0.20, 0.0),
+    ("11_barrier_punch",  r"D:\Null_Horizon_Video\Game\arrow-combat-entry-clean-kill-aerodynamic-damage-retrun-to-vac-kill-death-2026-12-15 21-33-28.mkv", 62.0, 7.0, "uw", 0.0, 0.0),
 
-    # Act IV — Carrier & Hero Dogfights (0:50.0 – 1:19.0)
-    ("12_carrier_ops",    r"D:\AbsoluteControl-Video\Game\NH-Carrier-squadron-launch-retrieval-Flatscreen.mkv", 32.5, 6.0, "uw", 0.0, 0.0),
-    ("13_deepspace_df",   r"D:\AbsoluteControl-Video\Game\NH-Deepspace-dogfight-Flatscreen.mkv", 84.0, 6.0, "uw", 0.0, 0.0),
-    ("14_atmo_df",        r"D:\AbsoluteControl-Video\Game\Brief_Air_Combat_Demo.mkv",  52.5, 6.0, "uw", 0.0, 0.0),
-    ("15_arrow_flyby",    r"D:\Null_Horizon_Trailer\19_arrow_exterior_flyby.mp4",      0.4, 5.0, "4k", 0.0, 0.0),
-    ("16_ship_kill",      r"D:\Null_Horizon_Trailer\20_combat_ship_destruction.mp4",   0.6, 6.0, "4k", 0.0, 0.0),
+    # Act IV — Carrier & Hero Dogfights (0:49.5 – 1:14.0)
+    ("12_carrier_ops",    r"D:\AbsoluteControl-Video\Game\NH-Carrier-squadron-launch-retrieval-Flatscreen.mkv", 32.5, 5.5, "uw", 0.0, 0.0),
+    ("13_deepspace_df",   r"D:\AbsoluteControl-Video\Game\NH-Deepspace-dogfight-Flatscreen.mkv", 84.0, 5.5, "uw", 0.0, 0.0),
+    ("14_atmo_df",        r"D:\AbsoluteControl-Video\Game\Brief_Air_Combat_Demo.mkv",  52.5, 5.0, "uw", 0.0, 0.0),
+    ("15_arrow_flyby",    r"D:\Null_Horizon_Trailer\19_arrow_exterior_flyby.mp4",      0.4, 4.0, "4k", 0.0, 0.0),
+    ("16_ship_kill",      r"D:\Null_Horizon_Trailer\20_combat_ship_destruction.mp4",   0.6, 4.5, "4k", 0.0, 0.0),
 
-    # Act V — Scale Frontier: Laurentia Prime (1:19.0 – 1:34.0)
+    # Act V — Scale Frontier: Laurentia Prime Volumetric Clouds (1:14.0 – 1:29.5)
     ("17_slate_prime",    str(HERE / "05_card_prime_slate.png"),                       0.0, 3.5, "slate", 0.0, 0.30),
-    ("18_prime_width",    r"D:\Null_Horizon_Video\Scale_Video_WIP\broll_prime\P02_prime_orbital_width.mp4", 6.0, 6.0, "1080", 0.30, 0.0),
-    ("19_prime_fullring", r"D:\Null_Horizon_Video\Scale_Video_WIP\broll_prime\P01_500km_exponential_pullback.mp4", 17.5, 5.5, "1080", 0.0, 0.50),
+    ("18_prime_width",    r"D:\Null_Horizon_Trailer\recapture_latest\P12.mp4",         4.0, 6.0, "1080", 0.25, 0.0),
+    ("19_prime_fullring", r"D:\Null_Horizon_Trailer\recapture_latest\P16.mp4",        16.5, 6.0, "1080", 0.0, 0.45),
 
-    # Act VI — End Slate (1:34.0 – 1:44.5)
-    ("20_end_slate",      str(HERE / "06_end_slate_4k.png"),                           0.0, 10.5, "slate", 0.50, 1.00),
+    # Act VI — End Slate (1:29.5 – 1:38.5)
+    ("20_end_slate",      str(HERE / "06_end_slate_4k.png"),                           0.0, 9.0, "slate", 0.40, 1.00),
 ]
 
 
@@ -93,7 +94,7 @@ def vcodec_args(nvenc: bool, intermediate: bool = False):
         preset = "p4" if intermediate else "p5"
         return ["-c:v", "h264_nvenc", "-preset", preset, "-rc", "vbr", "-cq", cq, "-b:v", "0", "-pix_fmt", "yuv420p"]
     crf = "15" if intermediate else "18"
-    preset = "veryfast" if intermediate else "medium"
+    preset = "veryfast" if intermediate else "fast"
     return ["-c:v", "libx264", "-preset", preset, "-crf", crf, "-pix_fmt", "yuv420p"]
 
 
@@ -105,50 +106,27 @@ def probe_duration(path: Path) -> float:
     return float(res.stdout.strip())
 
 
-def build_music_bed(music_src: Path, out_wav: Path, custom_music: bool) -> None:
+def build_music_bed(music_src: Path, out_wav: Path) -> None:
     raw_wav = out_wav.with_name("_music_raw.wav")
-    if custom_music:
-        dur = probe_duration(music_src)
-        fade_out_st = max(0.5, TOTAL_DUR - 2.0)
-        af = f"atrim=0:{TOTAL_DUR},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.4,afade=t=out:st={fade_out_st:.2f}:d=2.0"
-        if dur < TOTAL_DUR:
-            # Loop cleanly if shorter than trailer
-            cmd = [
-                "ffmpeg", "-y", "-nostats", "-loglevel", "error",
-                "-stream_loop", "-1", "-i", str(music_src),
-                "-t", str(TOTAL_DUR), "-af", af,
-                "-ar", "48000", "-ac", "2", "-c:a", "pcm_s24le", str(raw_wav)
-            ]
-        else:
-            cmd = [
-                "ffmpeg", "-y", "-nostats", "-loglevel", "error",
-                "-i", str(music_src), "-t", str(TOTAL_DUR), "-af", af,
-                "-ar", "48000", "-ac", "2", "-c:a", "pcm_s24le", str(raw_wav)
-            ]
-        run(cmd, f"Trimming custom music track ({music_src.name})")
+    dur = probe_duration(music_src)
+    fade_out_st = max(0.5, TOTAL_DUR - 0.9)
+    # Use -map 0:a:0 explicitly so embedded cover-art streams (e.g. mjpeg in Cosmic Crusade.wav) are ignored.
+    af = f"apad=whole_dur={TOTAL_DUR:.3f},atrim=0:{TOTAL_DUR:.3f},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.25,afade=t=out:st={fade_out_st:.2f}:d=0.9"
+    if dur < TOTAL_DUR - 1.5:
+        cmd = [
+            "ffmpeg", "-y", "-nostats", "-loglevel", "error",
+            "-stream_loop", "-1", "-i", str(music_src),
+            "-map", "0:a:0", "-t", f"{TOTAL_DUR:.3f}", "-af", af,
+            "-ar", "48000", "-ac", "2", "-c:a", "pcm_s24le", str(raw_wav)
+        ]
     else:
-        # 01_main_theme.wav structured cut:
-        #   Seg A: 0.0 -> 86.0s with -10 dB dip at 45.2-47.4s (EM barrier crossing)
-        #   Seg B: 161.0 -> 181.5s (triumphant finale + real ending chord & decay)
-        #   Crossfade 2.0s => 86.0 + 20.5 - 2.0 = 104.5s exact!
-        dip_expr = (
-            "if(between(t,45.0,45.3), 1.0-(t-45.0)/0.3*0.68,"
-            "if(between(t,45.3,47.2), 0.32,"
-            "if(between(t,47.2,47.8), 0.32+(t-47.2)/0.6*0.68, 1.0)))"
-        )
-        fc = (
-            f"[0:a]atrim=start=0:end=86.0,asetpts=PTS-STARTPTS,"
-            f"volume='{dip_expr}':eval=frame[a];"
-            f"[0:a]atrim=start=161.0:end=181.5,asetpts=PTS-STARTPTS[b];"
-            f"[a][b]acrossfade=d=2.0:c1=tri:c2=tri,"
-            f"afade=t=in:st=0:d=0.35,afade=t=out:st=103.3:d=1.2[out]"
-        )
-        run([
+        cmd = [
             "ffmpeg", "-y", "-nostats", "-loglevel", "error",
             "-i", str(music_src),
-            "-filter_complex", fc, "-map", "[out]",
+            "-map", "0:a:0", "-t", f"{TOTAL_DUR:.3f}", "-af", af,
             "-ar", "48000", "-ac", "2", "-c:a", "pcm_s24le", str(raw_wav)
-        ], "Building 104.5s structured score from 01_main_theme.wav")
+        ]
+    run(cmd, f"Preparing uncut music bed from {music_src.name} ({dur:.2f}s -> {TOTAL_DUR:.1f}s)")
 
     # Two-pass loudnorm to -14 LUFS integrated, -1.0 dBTP
     p1 = subprocess.run([
@@ -252,8 +230,7 @@ def main():
     try:
         # 1. Music bed
         music_wav = tmp_dir / "music_norm.wav"
-        custom = args.music.resolve() != DEFAULT_MUSIC.resolve()
-        build_music_bed(args.music, music_wav, custom_music=custom)
+        build_music_bed(args.music, music_wav)
 
         # 2. Render each segment to uniform 3840x2160@60
         seg_paths = [render_segment(s, tmp_dir, nvenc) for s in SHOTS]
@@ -276,20 +253,19 @@ def main():
         ov07 = str(HERE / "07_bug_corner_4k.png")
 
         # Clean visibility windows for corner bug (hidden on slates 03, 05 and end slate 06)
-        bug_enable = "between(t,2.0,34.2)+between(t,38.3,78.7)+between(t,82.8,93.2)"
+        bug_enable = "between(t,2.0,33.2)+between(t,36.8,73.7)+between(t,77.8,89.0)"
 
         fc = (
             "[1:v]format=rgba,fade=t=in:st=2.5:d=0.35:alpha=1,fade=t=out:st=9.15:d=0.35:alpha=1[c01];"
-            "[2:v]format=rgba,fade=t=in:st=15.0:d=0.35:alpha=1,fade=t=out:st=21.65:d=0.35:alpha=1[c02];"
-            "[3:v]format=rgba,fade=t=in:st=56.5:d=0.35:alpha=1,fade=t=out:st=63.65:d=0.35:alpha=1[c04];"
-            "[4:v]format=rgba,fade=t=in:st=2.0:d=0.40:alpha=1,fade=t=out:st=92.8:d=0.40:alpha=1[bug];"
+            "[2:v]format=rgba,fade=t=in:st=14.5:d=0.35:alpha=1,fade=t=out:st=20.65:d=0.35:alpha=1[c02];"
+            "[3:v]format=rgba,fade=t=in:st=55.5:d=0.35:alpha=1,fade=t=out:st=62.15:d=0.35:alpha=1[c04];"
+            "[4:v]format=rgba,fade=t=in:st=2.0:d=0.40:alpha=1,fade=t=out:st=88.6:d=0.40:alpha=1[bug];"
             "[0:v][c01]overlay=0:0:enable='between(t,2.4,9.6)'[v1];"
-            "[v1][c02]overlay=0:0:enable='between(t,14.9,22.1)'[v2];"
-            "[v2][c04]overlay=0:0:enable='between(t,56.4,64.1)'[v3];"
+            "[v1][c02]overlay=0:0:enable='between(t,14.4,21.1)'[v2];"
+            "[v2][c04]overlay=0:0:enable='between(t,55.4,62.6)'[v3];"
             f"[v3][bug]overlay=0:0:enable='{bug_enable}'[vout]"
         )
 
-        # Final YouTube-ready 4K60 master
         final_v = (
             ["-c:v", "h264_nvenc", "-preset", "p5", "-rc", "vbr", "-cq", "19",
              "-b:v", "45M", "-maxrate", "65M", "-bufsize", "90M", "-pix_fmt", "yuv420p"]
