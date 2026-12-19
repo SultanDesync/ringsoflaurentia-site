@@ -1,0 +1,27 @@
+Rings of Laurentia (formerly Null Horizon) is a free, non-commercial hard-sci-fi 6DoF space combat and rotating mega-habitat simulator built on a pure-Rust double-precision (f64) physics core paired with Godot 4 Forward+. Free playable demo targeting January 2027.
+
+Every shot in this trailer was captured live in-engine:
+• Laurentia-10 — a 1:1 scale 10 km spin-gravity ring (1.00 g, 31.4 km horizon) with cities, rail transit, alpine skiing, ice hockey, canoeing, and Arrowmont Airfield
+• Dual flight model across one spinning EM barrier — true aerodynamic lift and airspeed inside the ring, full decoupled 6DoF Newtonian space flight outside
+• Built natively for 1:1 HOTAS / HOSAS rigs and OpenXR VR, plus Keewatin Strike Carrier launch and recovery ops
+• Laurentia Prime (scale experiment) — a 1,000 km diameter ring (~201,000 km², roughly the size of Great Britain) featuring real-time 3D raymarched volumetric clouds and a continuous blue air shield
+
+100% free — no price tag, no paywalls, and no commercial tiers. Voluntary donations never lock features; every player gets the exact same sim.
+
+Follow & Play
+Website: https://ringsoflaurentia.com
+Discord: https://discord.gg/3yqf82rAvU
+Creator Hub & Mods: https://sultandesync.com
+Builds (itch.io, listed under Null Horizon): https://sultandesync.itch.io/null-horizon
+Voluntary Support (Ko-fi): https://ko-fi.com/sultandesync
+Contact: contact@ringsoflaurentia.com
+
+Chapters
+0:00 Laurentia-10 — 10 km Spin-Gravity Ring
+0:14 A World Built to Live In
+0:33 Two Flight Models, One Barrier
+0:49 Carrier Ops & 6DoF Combat
+1:14 Laurentia Prime — 1,000 km Volumetric Scale
+1:29 Rings of Laurentia — Free Demo Jan 2027
+
+#RingsOfLaurentia #SpaceSim #HardSciFi #GodotEngine #RustLang #GameDev #HOTAS #VR
