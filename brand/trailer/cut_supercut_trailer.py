@@ -61,13 +61,12 @@ SHOTS = [
     ("17_arrow_flyby",    r"D:\Null_Horizon_Trailer\recapture_latest\19_arrow_exterior_flyby.mp4",      0.4, 4.0, "4k", 0.0, 0.0),
     ("18_ship_kill",      r"D:\Null_Horizon_Trailer\recapture_latest\20_combat_ship_destruction.mp4",   0.4, 4.5, "4k", 0.0, 0.0),
 
-    # Act V — Scale Frontier: Laurentia Prime Volumetric Clouds (1:14.0 – 1:29.5)
-    ("19_slate_prime",    str(HERE / "05_card_prime_slate.png"),                                        0.0, 3.5, "slate", 0.0, 0.30),
-    ("20_prime_width",    r"D:\Null_Horizon_Trailer\recapture_latest\P12.mp4",                          4.0, 6.0, "1080", 0.25, 0.0),
-    ("21_prime_fullring", r"D:\Null_Horizon_Trailer\recapture_latest\P16.mp4",                         16.5, 6.0, "1080", 0.0, 0.45),
+    # Act V — Scale Frontier: Powers-of-Ten Bunny -> Laurentia-10 (10 km) -> Laurentia Prime (1,000 km) (1:14.0 – 1:29.5)
+    ("19_slate_prime",    str(HERE / "05_card_prime_slate.png"),                                        0.0,  3.0, "slate", 0.0, 0.30),
+    ("20_powers_of_ten",  r"D:\Null_Horizon_Trailer\recapture_latest\powers_of_ten_prime_4k60.mp4",     0.0, 12.5, "4k",    0.25, 0.45),
 
     # Act VI — End Slate (1:29.5 – 1:38.5)
-    ("22_end_slate",      str(HERE / "06_end_slate_4k.png"),                                            0.0, 9.0, "slate", 0.40, 1.00),
+    ("21_end_slate",      str(HERE / "06_end_slate_4k.png"),                                            0.0, 9.0, "slate", 0.40, 1.00),
 ]
 
 
@@ -256,7 +255,7 @@ def main():
         ov07 = str(HERE / "07_bug_corner_4k.png")
 
         # Clean visibility windows for corner bug (hidden on slates 03, 05 and end slate 06)
-        bug_enable = "between(t,2.0,33.2)+between(t,36.8,73.7)+between(t,77.8,89.0)"
+        bug_enable = "between(t,2.0,33.2)+between(t,36.8,73.7)+between(t,77.3,89.0)"
 
         fc = (
             "[1:v]format=rgba,fade=t=in:st=2.5:d=0.35:alpha=1,fade=t=out:st=9.15:d=0.35:alpha=1[c01];"
