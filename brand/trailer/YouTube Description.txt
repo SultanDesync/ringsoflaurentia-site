@@ -24,8 +24,8 @@ Chapters
 0:00 Laurentia-10 — 10 km Spin-Gravity Ring
 0:14 A World Built to Live In
 0:33 Two Flight Models, One Barrier
-0:49 Carrier Ops & 6DoF Combat
-1:14 Laurentia Prime — 1,000 km Volumetric Scale
+0:47 Carrier Ops & 6DoF Combat
+1:06 Laurentia Prime — 10 km to 1,000 km Scale
 1:29 Rings of Laurentia — Free Demo Jan 2027
 
 #RingsOfLaurentia #SpaceSim #HardSciFi #GodotEngine #RustLang #GameDev #HOTAS #VR

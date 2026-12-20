@@ -49,21 +49,21 @@ SHOTS = [
     ("09_wildlife_deer",  r"D:\Null_Horizon_Trailer\recapture_latest\11_wildlife_woodland_deer_squirrel.mp4", 0.8, 1.9, "4k", 0.0, 0.0),
     ("10_elk_arrows",     r"D:\Null_Horizon_Trailer\recapture_latest\elk_meadow_arrows_flyover.mp4",    1.0, 4.5, "4k", 0.0,  0.0),
 
-    # Act III — Two Flight Models, One Barrier (0:33.5 – 0:49.5) — hits Cosmic Crusade 34s pause -> 36.5s drop!
+    # Act III — Two Flight Models, One Barrier (0:33.5 – 0:47.0) — hits Cosmic Crusade 34s pause -> 36.5s drop!
     ("11_slate_barrier",  str(HERE / "03_card_barrier_slate.png"),                                      0.0, 3.0, "slate", 0.0, 0.25),
-    ("12_cockpit_valley", r"D:\Null_Horizon_Trailer\recapture_latest\18_arrow_cockpit_valley.mp4",      0.5, 6.0, "4k", 0.20, 0.0),
-    ("13_barrier_punch",  r"D:\Null_Horizon_Video\Game\arrow-combat-entry-clean-kill-aerodynamic-damage-retrun-to-vac-kill-death-2026-12-15 21-33-28.mkv", 62.0, 7.0, "uw", 0.0, 0.0),
+    ("12_cockpit_valley", r"D:\Null_Horizon_Trailer\recapture_latest\18_arrow_cockpit_valley.mp4",      0.7, 5.0, "4k", 0.20, 0.0),
+    ("13_barrier_punch",  r"D:\Null_Horizon_Video\Game\arrow-combat-entry-clean-kill-aerodynamic-damage-retrun-to-vac-kill-death-2026-12-15 21-33-28.mkv", 62.5, 5.5, "uw", 0.0, 0.0),
 
-    # Act IV — Carrier & Hero Dogfights (0:49.5 – 1:14.0)
-    ("14_carrier_ops",    r"D:\AbsoluteControl-Video\Game\NH-Carrier-squadron-launch-retrieval-Flatscreen.mkv", 32.5, 5.5, "uw", 0.0, 0.0),
-    ("15_deepspace_df",   r"D:\AbsoluteControl-Video\Game\NH-Deepspace-dogfight-Flatscreen.mkv",        84.0, 5.5, "uw", 0.0, 0.0),
-    ("16_atmo_df",        r"D:\AbsoluteControl-Video\Game\Brief_Air_Combat_Demo.mkv",                   52.5, 5.0, "uw", 0.0, 0.0),
-    ("17_arrow_flyby",    r"D:\Null_Horizon_Trailer\recapture_latest\19_arrow_exterior_flyby.mp4",      0.4, 4.0, "4k", 0.0, 0.0),
-    ("18_ship_kill",      r"D:\Null_Horizon_Trailer\recapture_latest\20_combat_ship_destruction.mp4",   0.4, 4.5, "4k", 0.0, 0.0),
+    # Act IV — Carrier & Hero Dogfights (0:47.0 – 1:06.5) — tightened to let the Powers-of-Ten finale breathe
+    ("14_carrier_ops",    r"D:\AbsoluteControl-Video\Game\NH-Carrier-squadron-launch-retrieval-Flatscreen.mkv", 33.0, 4.5, "uw", 0.0, 0.0),
+    ("15_deepspace_df",   r"D:\AbsoluteControl-Video\Game\NH-Deepspace-dogfight-Flatscreen.mkv",        84.5, 4.5, "uw", 0.0, 0.0),
+    ("16_atmo_df",        r"D:\AbsoluteControl-Video\Game\Brief_Air_Combat_Demo.mkv",                   53.0, 4.0, "uw", 0.0, 0.0),
+    ("17_arrow_flyby",    r"D:\Null_Horizon_Trailer\recapture_latest\19_arrow_exterior_flyby.mp4",      0.6, 3.0, "4k", 0.0, 0.0),
+    ("18_ship_kill",      r"D:\Null_Horizon_Trailer\recapture_latest\20_combat_ship_destruction.mp4",   0.6, 3.5, "4k", 0.0, 0.0),
 
-    # Act V — Scale Frontier: Powers-of-Ten Bunny -> Laurentia-10 (10 km) -> Laurentia Prime (1,000 km) (1:14.0 – 1:29.5)
-    ("19_slate_prime",    str(HERE / "05_card_prime_slate.png"),                                        0.0,  3.0, "slate", 0.0, 0.30),
-    ("20_powers_of_ten",  r"D:\Null_Horizon_Trailer\recapture_latest\powers_of_ten_prime_4k60.mp4",     0.0, 12.5, "4k",    0.25, 0.45),
+    # Act V — Scale Frontier: Unhurried 21s Powers-of-Ten Bunny -> Laurentia-10 (10 km / 31.4 km) -> Prime (1,000 km) (1:06.5 – 1:29.5)
+    ("19_slate_prime",    str(HERE / "05_card_prime_slate.png"),                                        0.0,  2.0, "slate", 0.0, 0.25),
+    ("20_powers_of_ten",  r"D:\Null_Horizon_Trailer\recapture_latest\powers_of_ten_prime_4k60.mp4",     0.0, 21.0, "4k",    0.25, 0.45),
 
     # Act VI — End Slate (1:29.5 – 1:38.5)
     ("21_end_slate",      str(HERE / "06_end_slate_4k.png"),                                            0.0, 9.0, "slate", 0.40, 1.00),
@@ -255,18 +255,18 @@ def main():
         ov07 = str(HERE / "07_bug_corner_4k.png")
 
         # Clean visibility windows for corner bug (hidden on slates 03, 05 and end slate 06)
-        bug_enable = "between(t,2.0,33.2)+between(t,36.8,73.7)+between(t,77.3,89.0)"
+        bug_enable = "between(t,2.0,33.2)+between(t,36.8,66.2)+between(t,68.8,89.0)"
 
         fc = (
             "[1:v]format=rgba,fade=t=in:st=2.5:d=0.35:alpha=1,fade=t=out:st=9.15:d=0.35:alpha=1[c01];"
             "[2:v]format=rgba,fade=t=in:st=14.5:d=0.35:alpha=1,fade=t=out:st=20.65:d=0.35:alpha=1[c02];"
             "[3:v]format=rgba,fade=t=in:st=29.35:d=0.35:alpha=1,fade=t=out:st=32.90:d=0.35:alpha=1[c02b];"
-            "[4:v]format=rgba,fade=t=in:st=55.5:d=0.35:alpha=1,fade=t=out:st=62.15:d=0.35:alpha=1[c04];"
+            "[4:v]format=rgba,fade=t=in:st=50.5:d=0.35:alpha=1,fade=t=out:st=57.15:d=0.35:alpha=1[c04];"
             "[5:v]format=rgba,fade=t=in:st=2.0:d=0.40:alpha=1,fade=t=out:st=88.6:d=0.40:alpha=1[bug];"
             "[0:v][c01]overlay=0:0:enable='between(t,2.4,9.6)'[v1];"
             "[v1][c02]overlay=0:0:enable='between(t,14.4,21.1)'[v2];"
             "[v2][c02b]overlay=0:0:enable='between(t,29.25,33.35)'[v2b];"
-            "[v2b][c04]overlay=0:0:enable='between(t,55.4,62.6)'[v3];"
+            "[v2b][c04]overlay=0:0:enable='between(t,50.4,57.6)'[v3];"
             f"[v3][bug]overlay=0:0:enable='{bug_enable}'[vout]"
         )
 
