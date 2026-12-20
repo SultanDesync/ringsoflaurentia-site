@@ -57,7 +57,7 @@ Drop through a spinning atmospheric curtain into 1.00 g ring worlds — the live
 Website: https://ringsoflaurentia.com
 Discord: https://discord.gg/3yqf82rAvU
 Hub & Mods: https://sultandesync.com
-Builds (itch.io): https://sultandesync.itch.io/null-horizon
+Builds (itch.io): https://sultandesync.itch.io/rings-of-laurentia
 Contact: contact@ringsoflaurentia.com
 ```
 
@@ -70,7 +70,7 @@ Contact: contact@ringsoflaurentia.com
 | 1 | `Official Website` | `https://ringsoflaurentia.com` |
 | 2 | `Discord` | `https://discord.gg/3yqf82rAvU` |
 | 3 | `Creator Hub & Mods` | `https://sultandesync.com` |
-| 4 | `Free Builds (itch.io)` | `https://sultandesync.itch.io/null-horizon` |
+| 4 | `Free Builds (itch.io)` | `https://sultandesync.itch.io/rings-of-laurentia` |
 | 5 | `SultanDesync YouTube` | `https://www.youtube.com/@SultanDesync` |
 | 6 | `Voluntary Support (Ko-fi)` | `https://ko-fi.com/sultandesync` |
 
